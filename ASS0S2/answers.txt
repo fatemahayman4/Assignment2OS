@@ -1,0 +1,40 @@
+Exercise 1
+This exercise is about creating a new process with fork(). After the call, there are two processes and both keep going from the next line of code. The value that fork() returns is how you tell them apart. If it returns 0, that process is the child. If it returns a number greater than 0, that process is the parent. If it returns a negative number, fork failed and no child was created. Each process prints a message with its own PID, which it gets from getpid().
+Exercise 2
+Here a process is started in the background using the & operator:
+sleep 300 &
+After that, jobs is used to list the background processes of the current shell.
+Exercise 3
+First the sleep process is found with:
+ps aux | grep sleep
+That shows its PID. Then the process is stopped with:
+kill 
+Finally the same ps command is run again to make sure the process is gone.
+Exercise 4
+A process can be paused with:
+kill -STOP 
+It can be resumed later with:
+kill -CONT 
+Exercise 5
+Two separate C files are used so the linker can connect them.
+file1.c defines the function hello(), and that function prints a short message.
+file2.c only declares hello() and calls it from main().
+They are compiled and linked together with:
+gcc file1.c file2.c -o output_program
+When the program is run, it prints the message from file1.c. The task is to change one of the files, compile again, and see that the linker picks up the change.
+Exercise 6
+A small program that uses printf is written and compiled with:
+gcc simple_program.c -o simple_program
+Then ldd is used on the executable to see which dynamic libraries it depends on. The task is to identify the shared libraries that get loaded when the program runs.
+==================================================
+
+PART 2: WHAT IS THE JOB OF THE LINKER?
+The linker takes the object code that the compiler produced and puts it together into one executable file.
+In the lab this is done by compiling file1.c and file2.c with one gcc command. The call to hello() in file2.c is connected to the definition of hello() in file1.c. After linking, the result is a complete program that can be run.
+==================================================
+
+PART 3: WHAT IS THE JOB OF THE LOADER?
+The loader takes the finished executable and loads it into memory so it can start running.
+The lab diagram shows the steps in this order:
+Source Code → Translator → Object Code → Linker → Executable file → Loader → Memory
+In Exercise 6, ldd shows the shared libraries that the loader maps into memory when the program starts.
